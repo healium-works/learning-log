@@ -5,6 +5,7 @@ description: "The smallest agent factory that still works end to end: six buildi
 date: "2026-11-30"
 status: "Published"
 tags: ["agent-factory", "agentic-workflows", "architecture", "cloud-run", "orchestration"]
+image: "/images/seed-level-software-factory.png"
 ---
 
 I've been sketching what a centralized agent factory looks like when you build the whole thing: model gateway, tool and MCP layer, evals, a feedback loop, agents that work inside a sandbox. It's a good picture, and it's also a lot to build before anything useful comes out the other end.
@@ -15,24 +16,7 @@ So I asked a smaller question: what is the least we can build and still have a f
 
 The workflow is fixed. A person decides the steps and their order, and the agents don't get a vote. Each step runs in its own container (a Cloud Run job, for example) on a freshly cloned repo. Each agent is just a prompt and an LLM. There's no tool layer, no model gateway and no feedback loop. Those come later.
 
-```mermaid
-flowchart LR
-    U[Spec via API / console] --> CP[Control Plane]
-    CP --> SM[(Workflow-Session Store)]
-    CP --> ORCH[Step Orchestrator]
-    ORCH -->|launch job| S1
-    ORCH -->|launch job| S2
-    ORCH -->|launch job| S3
-    subgraph STEPS["Steps: one container each, fresh clone"]
-        S1[Step 1] --- AG1[Agent + LLM]
-        S2[Step 2] --- AG2[Agent + LLM]
-        S3[Step 3] --- AG3[Agent + LLM]
-    end
-    S1 & S2 & S3 -->|status + artifact paths| SM
-    S1 & S2 & S3 <-->|read / write artifacts| GCS[(GCS Artifact Store)]
-    SM --> MON[Monitoring]
-    MON --> CP
-```
+![Seed Level Software Factory Architecture](/images/seed-level-software-factory.png)
 
 ## The Six Blocks
 

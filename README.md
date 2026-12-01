@@ -87,7 +87,7 @@ The Astro site in `site/` reads **only** from `site/src/content/<collection>/`. 
 Steps for a new post:
 1. Write it in `showcase/<type>/<slug>.md` with frontmatter that matches the schema in `site/src/content/config.ts`.
 2. Copy it to `site/src/content/<type>/<slug>.md`.
-3. Images go in `showcase/thoughts/images/` and `site/src/content/thoughts/images/`; reference them in frontmatter with `image:`.
+3. Images go in `site/public/images/` (served at `/images/<file>`) as well as `showcase/thoughts/images/` and `site/src/content/thoughts/images/`; reference them in frontmatter with `image: "/images/<file>"` and in markdown as `![alt](/images/<file>)`.
 4. Check locally with `cd site && npm run build`.
 5. Create a branch, commit both files, push, and open a PR. The post appears after merge and rebuild.
 
