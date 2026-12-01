@@ -67,3 +67,16 @@ Blogs in this vault are published as **developer running logs** (concise, high-s
 4. **Why It Failed**: Technical root cause.
 5. **The Code / Diff**: Actual code with file path and line references.
 6. **Notes & Edge Cases**: Quick bulleted caveats or lessons learned.
+
+---
+
+## 🚀 Publishing a Post to the Site (MANDATORY)
+
+The site (`site/`) renders only `site/src/content/<collection>/`. `showcase/` alone is NOT visible on the site.
+
+1. Write the post in `showcase/<blogs|thoughts|vlogs>/<slug>.md`. Conceptual essays and perspectives go in `showcase/thoughts/`; incident-style dev logs go in `showcase/blogs/`.
+2. Frontmatter must match `site/src/content/config.ts`. Thoughts: `title`, `date` required; `description`, `status`, `tags`, `image` optional. No `# H1` in the body.
+3. Copy the file to `site/src/content/<same-collection>/<slug>.md` (identical content). Images must be placed in `site/public/images/` (served at `/images/<file>`) and mirrored in `.../thoughts/images/` in both places.
+4. Verify with `cd site && npm run build`.
+5. New branch, commit both copies, push, open PR (`gh` may not be installed; give the PR URL otherwise). Never commit without the user asking.
+6. Show the draft to the user and get approval before publishing.
