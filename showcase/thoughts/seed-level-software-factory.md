@@ -1,4 +1,11 @@
-# Seed Level Software Factory
+---
+title: "Seed Level Software Factory"
+slug: "seed-level-software-factory"
+description: "The smallest agent factory that still works end to end: six building blocks, one container per step on a fresh clone, and GCS artifacts as the handoff."
+date: "2026-11-30"
+status: "Published"
+tags: ["agent-factory", "agentic-workflows", "architecture", "cloud-run", "orchestration"]
+---
 
 I've been sketching what a centralized agent factory looks like when you build the whole thing: model gateway, tool and MCP layer, evals, a feedback loop, agents that work inside a sandbox. It's a good picture, and it's also a lot to build before anything useful comes out the other end.
 
