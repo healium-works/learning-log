@@ -61,6 +61,7 @@ learning-log/
 │   └── testing-and-quality/      # E2E scenarios, zero-hallucination audits
 ├── showcase/                     # Ready for blog, video, or portfolio website
 │   ├── blogs/                    # Long-form technical articles
+│   ├── thoughts/                 # Essays and conceptual write-ups (own "Thoughts" page)
 │   ├── vlogs/                    # Video scripts with visual cues & timestamps
 │   └── snippets/                 # Reusable patterns & quick reference tips
 ├── scripts/                      # Automation CLI tools
@@ -70,6 +71,27 @@ learning-log/
 ├── catalog.md                    # Auto-generated master index of all insights
 └── AGENTS.md                     # Agent operating rules & entry metadata standard
 ```
+
+---
+
+## 🚀 Publishing to the Site
+
+The Astro site in `site/` reads **only** from `site/src/content/<collection>/`. Files in `showcase/` are not served. Both locations are tracked in git and must be kept identical.
+
+| Content type | Source of truth | Copy the file to (this is what the site renders) | Site page |
+|---|---|---|---|
+| Blog (dev log) | `showcase/blogs/<slug>.md` | `site/src/content/blogs/<slug>.md` | `/blogs` |
+| Thought (essay / conceptual) | `showcase/thoughts/<slug>.md` | `site/src/content/thoughts/<slug>.md` | `/thoughts` |
+| Vlog script | `showcase/vlogs/<slug>.md` | `site/src/content/vlogs/<slug>.md` | `/vlogs` |
+
+Steps for a new post:
+1. Write it in `showcase/<type>/<slug>.md` with frontmatter that matches the schema in `site/src/content/config.ts`.
+2. Copy it to `site/src/content/<type>/<slug>.md`.
+3. Images go in `showcase/thoughts/images/` and `site/src/content/thoughts/images/`; reference them in frontmatter with `image:`.
+4. Check locally with `cd site && npm run build`.
+5. Create a branch, commit both files, push, and open a PR. The post appears after merge and rebuild.
+
+Frontmatter for a thought (`thoughtsCollection`): required `title`, `date`; optional `description`, `status`, `tags`, `image`. Do not add an `# H1` in the body; the page renders the title.
 
 ---
 
